@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiigoML · Inventario de Siigo Nube sincronizado con MercadoLibre</title>
+<meta name="description" content="SiigoML mantiene el stock de tus publicaciones de MercadoLibre Colombia igual al inventario de Siigo Nube.">
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#e3e6ec; --accent:#2d6cdf; --bg:#f7f8fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
+  header { background:var(--bg); border-bottom:1px solid var(--line); }
+  .wrap { max-width:56rem; margin:0 auto; padding:0 1.5rem; }
+  .hero { padding:4rem 0 3rem; }
+  .tag { font-size:.85rem; color:var(--accent); font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
+  h1 { font-size:2.3rem; line-height:1.2; margin:.4rem 0 1rem; }
+  .lead { font-size:1.15rem; color:var(--muted); max-width:42rem; margin:0; }
+  section { padding:2.5rem 0; border-bottom:1px solid var(--line); }
+  h2 { font-size:1.4rem; margin:0 0 1rem; }
+  .flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:1rem; }
+  .step { border:1px solid var(--line); border-radius:.6rem; padding:1rem 1.1rem; }
+  .step b { display:block; margin-bottom:.3rem; }
+  .step span { color:var(--muted); font-size:.95rem; }
+  ul { padding-left:1.2rem; } li { margin:.35rem 0; }
+  .note { background:var(--bg); border-left:3px solid var(--accent); padding:.8rem 1rem; color:var(--muted); }
+  footer { padding:2rem 0 3rem; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div class="tag">SiigoML</div>
+    <h1>El stock de MercadoLibre, igual al de Siigo Nube</h1>
+    <p class="lead">SiigoML conecta el inventario de Siigo Nube con las publicaciones de MercadoLibre Colombia. Cuando vendes en el mostrador y lo registras en Siigo, tus publicaciones se actualizan solas, para no vender lo que ya no tienes.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Cómo funciona</h2>
+    <div class="flow">
+      <div class="step"><b>1. Cambia el stock en Siigo</b><span>Una factura, compra o ajuste en Siigo Nube cambia la cantidad disponible de un producto.</span></div>
+      <div class="step"><b>2. Siigo avisa a SiigoML</b><span>SiigoML recibe el aviso de Siigo con el saldo actual del producto.</span></div>
+      <div class="step"><b>3. Se actualiza MercadoLibre</b><span>SiigoML busca la publicación con el mismo SKU y fija su stock. Si llega a cero, la pausa; al reponer, la reactiva.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Qué hace en MercadoLibre</h2>
+    <ul>
+      <li>Actualiza la cantidad disponible de las publicaciones del vendedor (por SKU, incluidas variaciones).</li>
+      <li>Pausa la publicación cuando el producto se agota y la reactiva cuando vuelve a haber stock.</li>
+      <li>Recibe las notificaciones de ventas (<code>orders_v2</code>) para registrar el movimiento y mantener ambos sistemas al día.</li>
+      <li>Compara periódicamente el stock de Siigo y de MercadoLibre y corrige diferencias.</li>
+    </ul>
+    <p class="note">SiigoML solo accede a la cuenta del vendedor que lo autoriza con su usuario de MercadoLibre, y solo para gestionar sus propias publicaciones y ventas. El vendedor puede revocar el acceso en cualquier momento.</p>
+  </section>
+
+  <section>
+    <h2>Para quién es</h2>
+    <p>Pymes colombianas que llevan su inventario en Siigo Nube y venden también en MercadoLibre, como almacenes de repuestos, ferreterías y tiendas con mostrador y venta en línea.</p>
+  </section>
+
+  <section>
+    <h2>Estado</h2>
+    <p>SiigoML está en etapa piloto con un almacén de repuestos de motos en Bucaramanga, Colombia.</p>
+  </section>
+</main>
+
+<footer class="wrap">SiigoML · Colombia · 2026</footer>
+</body>
+</html>
